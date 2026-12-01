@@ -435,6 +435,8 @@ compose всегда даёт титру bbox (матч ИЛИ fallback цент
 
 ## Видео по ссылке (yt-dlp) — **done**
 
+- Распознавание площадки в ответе `/url/probe`: `bilibili`, `douyin`, `xiaohongshu`, `iqiyi`, `youku` или `other`; домены коротких ссылок учитываются до/после редиректа. Загрузка по-прежнему выполняется yt-dlp, а не отдельными самописными клиентами. Это метаданные распознавания, не гарантия доступности каждого ролика: вход, cookies, ограничения площадки, регион и DRM действуют как прежде.
+
 - Инструмент — компонент `ytdlp` менеджера моделей (`setup.rs`): yt-dlp.exe закреплённой версии и deno (JS-рантайм,
   без которого yt-dlp не решает задачи YouTube). Раз в сутки при пробе или загрузке проверяется новый релиз yt-dlp:
   он ставится рядом (`tools/yt-dlp/update`), сверяется с SHA2-256SUMS своего релиза и отвечает на `--version`,
@@ -458,7 +460,7 @@ compose всегда даёт титру bbox (матч ИЛИ fallback цент
 
 | Метод | Путь | Назначение |
 |-------|------|-----------|
-| GET | `/url/probe?url=&cookies=` | `yt-dlp -J`: `{url, title, duration, thumbnail, thumbnail_data (data: URI через прокси студии), thumbnail_error, uploader, extractor, max_height, has_video, has_audio, qualities, subtitles:[{lang, name, formats}], auto_subtitles, expected_bytes, tool_version}`; `cookies` — путь к cookies.txt |
+| GET | `/url/probe?url=&cookies=` | `yt-dlp -J`: `{platform, url, title, duration, thumbnail, thumbnail_data (data: URI через прокси студии), thumbnail_error, uploader, extractor, max_height, has_video, has_audio, qualities, subtitles:[{lang, name, formats}], auto_subtitles, expected_bytes, tool_version}`; `platform` — `bilibili\|douyin\|xiaohongshu\|iqiyi\|youku\|other`, распознаётся по домену/короткой ссылке или extractor; `cookies` — путь к cookies.txt |
 | POST | `/url/probe` | То же, тело `{url, cookies?, cookies_text?}` (содержимое cookies.txt — окно не знает путей файлов) |
 | POST | `/projects/from_url` | `{url, quality: best\|1080\|720\|480\|audio, subs_lang?, cookies?, cookies_text?}` → `{fetch}`; готовый проект — `fetch.pid` |
 | GET | `/url/fetches` | `{fetches:[{id, url, quality, subsLang, cookies, status: downloading\|completed\|failed\|cancelled\|interrupted, phase: probe\|download\|merge\|extract\|subtitles\|project\|done, title, duration, downloaded, total, speedBps, etaS, pid, subsImported, warning: subs_missing\|subs_failed\|subs_empty, warningDetail, errorCode, error, hint, toolVersion, startedAt, updatedAt}]}` новые первыми, не больше 20 |
