@@ -52,6 +52,7 @@ mod models;
 mod ocr;
 mod openrouter;
 mod patch;
+mod platforms;
 mod post_analyze;
 mod presets;
 pub mod process_group;
