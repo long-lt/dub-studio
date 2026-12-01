@@ -752,6 +752,8 @@ pub struct Track {
 /// Что известно о ссылке до загрузки.
 #[derive(Clone, Debug, Serialize, PartialEq)]
 pub struct Probe {
+    /// Normalized platform id exposed by the URL probe API.
+    pub platform: &'static str,
     pub url: String,
     pub title: String,
     pub duration: Option<f64>,
@@ -842,6 +844,10 @@ pub fn parse_probe(info: &Value) -> Result<Probe, UrlError> {
     }
     let title = info["title"].as_str().or_else(|| info["fulltitle"].as_str()).unwrap_or_default().trim().to_string();
     Ok(Probe {
+        platform: crate::platforms::detect(
+            info["webpage_url"].as_str().or_else(|| info["original_url"].as_str()),
+            info["extractor_key"].as_str().or_else(|| info["extractor"].as_str()),
+        ),
         url: info["webpage_url"].as_str().or_else(|| info["original_url"].as_str()).unwrap_or_default().to_string(),
         title: if title.is_empty() { info["id"].as_str().unwrap_or("video").to_string() } else { title },
         duration: info["duration"].as_f64(),
