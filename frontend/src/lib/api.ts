@@ -357,6 +357,7 @@ const postCoded = <T>(path: string, body: unknown): Promise<T> =>
 export type UrlQuality = "best" | "1080" | "720" | "480" | "audio";
 export type UrlTrack = { lang: string; name: string | null; formats: string[] };
 export type UrlProbe = {
+  platform: "bilibili" | "douyin" | "xiaohongshu" | "iqiyi" | "youku" | "other";
   url: string; title: string; duration: number | null; uploader: string | null; extractor: string | null;
   thumbnail: string | null; thumbnail_data: string | null; thumbnail_error: string | null;
   max_height: number | null; has_video: boolean; has_audio: boolean; qualities: UrlQuality[];
