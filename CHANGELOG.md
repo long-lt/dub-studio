@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-01 — Unreleased
+
+### Added
+
+- **Chinese video platform recognition in URL import**: Bilibili, Douyin, Xiaohongshu, iQIYI and Youku are identified from their canonical/short-link domains or yt-dlp extractor names and shown on the probe card. The existing yt-dlp download pipeline, cookies, quality selection and subtitle handling remain in place; this does not bypass sign-in, regional restrictions, paywalls or DRM.
+
 What changed, newest first. Dates are release dates; the app is versioned by its Windows
 build. Every change a user can see is written here in the commit that makes it, and the
 release notes on GitHub are taken from the release's section.
