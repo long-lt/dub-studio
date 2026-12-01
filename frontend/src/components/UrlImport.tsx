@@ -182,6 +182,8 @@ export default function UrlImport({ staged, onReady }: { staged: string | null; 
     f.text().then((body) => setCookies({ name: f.name, text: body }), (e: unknown) => setFailure(failureOf(e)));
   };
 
+  const platformLabel: Record<UrlProbe["platform"], string> = { bilibili: "Bilibili", douyin: "Douyin", xiaohongshu: "Xiaohongshu", iqiyi: "iQIYI", youku: "Youku", other: "Other" };
+
   const qualityLabel = (q: UrlQuality) => (q === "best" ? t("url.qBest") : q === "audio" ? t("url.qAudio") : t("url.qHeight", { h: q }));
 
   const actions = (code: string) => {
@@ -271,7 +273,7 @@ export default function UrlImport({ staged, onReady }: { staged: string | null; 
             <div className="min-w-0 flex-1">
               <div className="text-[13px] font-medium leading-snug line-clamp-2 break-words" title={probe.title}>{probe.title}</div>
               <div className="mt-0.5 mono text-[11px] text-[var(--color-muted)] truncate">
-                {[probe.uploader, probe.duration != null ? clock(probe.duration) : null, probe.extractor].filter(Boolean).join(" · ")}
+                {[platformLabel[probe.platform], probe.uploader, probe.duration != null ? clock(probe.duration) : null, probe.extractor].filter(Boolean).join(" · ")}
               </div>
             </div>
           </div>
